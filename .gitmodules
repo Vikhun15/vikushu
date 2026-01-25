@@ -1,0 +1,3 @@
+[submodule "DigitalCAC"]
+	path = DigitalCAC
+	url = git@github.com:Vikhun15/DigitalCAC.git
