@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import HomeBody from "./homeBody";
+
 
   
 export default function Home() {
@@ -55,7 +57,7 @@ export default function Home() {
             transition={{ duration: 0.3 }}
             className="w-full max-w-3xl px-16"
           >
-            {activeTab === "home" && <section><h1>Welcome Home</h1></section>}
+            {activeTab === "home" && (<HomeBody />)}
             {activeTab === "about" && <section><h1>I am a Programmer</h1></section>}
             {activeTab === "contact" && <section><h1>Get in touch</h1></section>}
             {activeTab === "projects" && <section><h1>My Projects</h1></section>}
