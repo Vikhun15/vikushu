@@ -9,6 +9,7 @@ export default function AboutBody() {
             <img src="/vikus.jpg" alt="Sexy picture of me (404)" className="mt-4 rounded-lg shadow-lg w-48 h-48 object-cover mx-auto"></img>
         </div>
         <h1 className="text-2xl font-bold mt-10 border-b border-red-300 dark:border-red-700 text-red-300 dark:text-red-700">PLACEHOLDER</h1>
+        {/*
         <div id="skills-section" className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
             <div id="skills">
                 <h3 className="text-2xl font-bold mb-4">Skills</h3>
@@ -36,6 +37,7 @@ export default function AboutBody() {
                 </ul>
             </div>
         </div>
+        */}
         <h3 className="text-2xl font-bold mb-4 mt-10">Hobbies</h3>
         <div id="hobbies" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             <a id="photography" href="#" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">SPOT</a>
