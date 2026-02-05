@@ -8,18 +8,24 @@
 @theme {
   --animate-typewriter: typewriter var(--time) steps(var(--wordLength)) forwards;
   --animate-caret: typewriter var(--time) steps(var(--wordLength)) forwards, blink 0.5s steps(var(--wordLength)) infinite 2s;
+  --animate-fade-in: fadeIn 0.7s ease-out forwards;
 
   @keyframes typewriter {
     to { left:100%; }
   }
 
   @keyframes blink {
-    0%, 50.1%, 100% {
+    0%, 100% {
       opacity: 0;
     }
-    0.1%, 50% {
+    50% {
       opacity: 1;
     }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
@@ -44,7 +50,7 @@ body {
 }
 
 .headBtn{
-  @apply bg-transparent font-semibold  py-2 px-4 border  hover:border-transparent rounded;
+  @apply bg-transparent font-semibold  py-2 px-4 border  hover:border-transparent rounded cursor-pointer;
 }
 
 .regBtn{
@@ -58,3 +64,29 @@ body {
 .dcacBtn{
   @apply hover:bg-pink-500 text-pink-700 hover:text-white border-pink-500;
 }
+
+.jobs{
+  @apply text-lg md:text-xl lg:text-2xl pt-3;
+}
+
+.hobbyBlock{
+  background-blend-mode: darken;
+  background-color: rgba(0, 0, 0, 0.54);
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0px 0px 10px rgba(0, 0, 0, 1);
+}
+
+#photography{
+  background-image: url('../images/photography.jpg');
+}
+#cameraman{
+  background-image: url('../images/cameraman.jpg');
+}
+#social-life{
+  background-image: url('../images/schonherz.jpg');
+}
+#github{
+  background-image: url('../images/github.png');
+}
+
