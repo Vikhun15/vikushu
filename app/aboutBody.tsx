@@ -40,10 +40,10 @@ export default function AboutBody() {
         */}
         <h3 className="text-2xl font-bold mb-4 mt-10">Hobbies</h3>
         <div id="hobbies" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            <a id="photography" href="#" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">SPOT</a>
-            <a id="cameraman" href="#" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">Budavári Schönherz Stúdió</a>
-            <a id="social-life" href="#" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">Profil és Körök</a>
-            <a id="github" href="#" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">GitHub</a>
+            <a id="photography" href="https://spot.sch.bme.hu/photographers/onodi-kiss-viktor/" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">SPOT</a>
+            <a id="cameraman" href="https://bsstudio.hu/user/vonodikiss" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">Budavári Schönherz Stúdió</a>
+            <a id="social-life" href="https://pek.sch.bme.hu/profiles/vonodi" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">Profil és Körök</a>
+            <a id="github" href="https://github.com/Vikhun15" className="bg-zinc-100 dark:bg-zinc-800 w-48 h-48 p-4 rounded-lg text-center flex items-center justify-center hobbyBlock hover:transition-transform hover:scale-110">GitHub</a>
         </div>
     </section>
   );
