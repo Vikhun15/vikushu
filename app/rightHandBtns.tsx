@@ -31,6 +31,9 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
         <a href="/DigitalCAC" className="headBtn dcacBtn">
           DigitalCAC
         </a>
+        <a href="/bszjegyzet-v2" className="headBtn">
+          BSZ Jegyzet
+        </a>
       </div>
 
       {/* --- MOBILE VIEW (< 768px) --- */}
@@ -88,6 +91,14 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
                     className="block w-full text-left px-4 py-3 rounded-lg hover:bg-pink-300 dark:hover:bg-pink-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-pink-500 text-white"
                   >
                     DigitalCAC
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/bszjegyzet-v2"
+                    className="block w-full text-left px-4 py-3 rounded-lg hover:bg-emerald-300 dark:hover:bg-emerald-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-emerald-500 text-white"
+                  >
+                    BSZ Jegyzet
                   </a>
                 </li>
               </ul>
