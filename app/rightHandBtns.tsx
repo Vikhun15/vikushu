@@ -95,7 +95,7 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
                 </li>
                 <li>
                   <a
-                    href="/bszjegyzet-v2"
+                    href="vikus.hu:5005"
                     className="block w-full text-left px-4 py-3 rounded-lg hover:bg-emerald-300 dark:hover:bg-emerald-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-emerald-500 text-white"
                   >
                     BSZ Jegyzet
