@@ -61,6 +61,10 @@ body {
   @apply hover:bg-red-500 text-red-700 hover:text-white border-red-500;
 }
 
+.bopBtn{
+  @apply hover:bg-purple-500 text-pruple-700 hover:text-white border-purple-500;
+}
+
 .dcacBtn{
   @apply hover:bg-pink-500 text-pink-700 hover:text-white border-pink-500;
 }

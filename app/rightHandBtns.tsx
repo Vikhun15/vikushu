@@ -28,10 +28,13 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
         <button onClick={() => setActiveTab("projects")} className="headBtn projBtn">
           Projects
         </button>
+        <a href="https://www.hit.bme.hu/~ghorvath/bop/index/", className="headBtn bopBtn">
+          BoP1
+        </a>
         <a href="/DigitalCAC" className="headBtn dcacBtn">
           DigitalCAC
         </a>
-        <a href="/bszjegyzet-v2" className="headBtn">
+        <a href="/bszjegyzet" className="headBtn">
           BSZ Jegyzet
         </a>
       </div>
