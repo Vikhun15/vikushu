@@ -62,7 +62,7 @@ body {
 }
 
 .bopBtn{
-  @apply hover:bg-purple-500 text-pruple-700 hover:text-white border-purple-500;
+  @apply hover:bg-purple-500 text-purple-700 hover:text-white border-purple-500;
 }
 
 .dcacBtn{
