@@ -11,7 +11,7 @@ export default function HomeBody() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % titles.length);
+      setIndex((prevIndex) => Math.round(Math.random() * titles.length));
     }, 3000);
 
     return () => clearInterval(timer);

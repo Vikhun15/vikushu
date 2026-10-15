@@ -87,6 +87,14 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
                 </li>
                 <li>
                   <a
+                    href="https://www.hit.bme.hu/~ghorvath/bop/index/"
+                    className="block w-full text-left px-4 py-3 rounded-lg hover:bg-purple-300 dark:hover:bg-purple-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-purple-500 text-white"
+                  >
+                    BoP1
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/DigitalCAC"
                     className="block w-full text-left px-4 py-3 rounded-lg hover:bg-pink-300 dark:hover:bg-pink-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-pink-500 text-white"
                   >
@@ -95,7 +103,7 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
                 </li>
                 <li>
                   <a
-                    href="vikus.hu:5005"
+                    href="/bszjegyzet"
                     className="block w-full text-left px-4 py-3 rounded-lg hover:bg-emerald-300 dark:hover:bg-emerald-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-emerald-500 text-white"
                   >
                     BSZ Jegyzet
