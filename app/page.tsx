@@ -4,11 +4,10 @@ import { useState } from "react";
 import RHBtn from "./rightHandBtns";
 import LHBtn from "./leftHandBtns";
 import MainContent from "./mainContent";
-import { Labor05ThreadsPage } from '../prog3_labor_poc/src/Labor05ThreadsPage';
-
+import {Labor05ThreadsPage} from "../prog3_labor_poc/src/Labor05ThreadsPage"
 
   
-export default function Home() {
+export function Home() {
   const [activeTab, setActiveTab] = useState("home");
 
   return (
