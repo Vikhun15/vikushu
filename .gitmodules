@@ -6,3 +6,7 @@
 [submodule "bszjegyzet-v2"]
 	path = bszjegyzet-v2
 	url = git@github.com:Vikhun15/bszjegyzet-v2.git
+
+[submodule "prog3_labor_poc"]
+	path = prog3_labor_poc
+	url = git@github.com:Vikhun15/prog3_labor_poc.git

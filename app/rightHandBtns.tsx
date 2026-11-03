@@ -1,6 +1,7 @@
 "use client";
 import { Dispatch, SetStateAction, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 interface ActiveProps {
   setActiveTab: Dispatch<SetStateAction<string>>;
@@ -28,9 +29,13 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
         <button onClick={() => setActiveTab("projects")} className="headBtn projBtn">
           Projects
         </button>
-        <a href="https://www.hit.bme.hu/~ghorvath/bop/index/" className="headBtn bopBtn">
+        <a href="https://www.hit.bme.hu/~ghorvath/bop/index/" className="headBtn bop1Btn">
           BoP1
         </a>
+        <Link
+          to="/bop3" className="headBtn bop3Btn">
+          BoP3
+        </Link>
         <a href="/DigitalCAC" className="headBtn dcacBtn">
           DigitalCAC
         </a>
@@ -95,6 +100,14 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
                   >
                     BoP1
                   </a>
+                </li>
+                <li>
+                  <Link
+                    to="/bop3"
+                    className="block w-full text-left px-4 py-3 rounded-lg hover:bg-green-300 dark:hover:bg-green-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-green-500 text-white"
+                  >
+                    BoP3
+                  </Link>
                 </li>
                 <li>
                   <a
