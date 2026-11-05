@@ -1,6 +1,6 @@
 "use client";
 import { Dispatch, SetStateAction, useState, useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Link from 'next/link';
 
 interface ActiveProps {
   setActiveTab: Dispatch<SetStateAction<string>>;
@@ -32,7 +32,7 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
           BoP1
         </a>
         <Link
-          to="/bop3" className="headBtn bop3Btn">
+          href="/bop3" className="headBtn bop3Btn">
           BoP3
         </Link>
         <a href="/DigitalCAC" className="headBtn dcacBtn">
@@ -97,7 +97,7 @@ export default function RHBtn({ setActiveTab }: ActiveProps) {
                 </li>
                 <li>
                   <Link
-                    to="/bop3"
+                    href="/bop3"
                     className="block w-full text-left px-4 py-3 rounded-lg hover:bg-green-300 dark:hover:bg-green-900 transition-colors text-sm font-semibold dark:text-zinc-200 bg-green-500 text-white"
                   >
                     BoP3
