@@ -1,12 +1,12 @@
 [submodule "DigitalCAC"]
 	path = DigitalCAC
-	url = [https://github.com/Vikhun15/DigitalCAC.git](git@github.com:Vikhun15/DigitalCAC.git)
+	url = git@github.com:Vikhun15/DigitalCAC.git
 
 
 [submodule "bszjegyzet-v2"]
 	path = bszjegyzet-v2
-	url = [https://github.com/Vikhun15/bszjegyzet-v2.git](git@github.com:Vikhun15/bszjegyzet-v2.git)
+	url = git@github.com:Vikhun15/bszjegyzet-v2.git
 
 [submodule "prog3_labor_poc"]
 	path = prog3_labor_poc
-	url = [https://github.com/Vikhun15/prog3_labor_poc.git](git@github.com:Vikhun15/prog3_labor_poc.git)
+	url = git@github.com:Vikhun15/prog3_labor_poc.git
