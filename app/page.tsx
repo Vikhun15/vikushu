@@ -4,7 +4,8 @@ import { useState } from "react";
 import RHBtn from "./rightHandBtns";
 import LHBtn from "./leftHandBtns";
 import MainContent from "./mainContent";
-import {Labor05ThreadsPage} from "../prog3_labor_poc/src/Labor05ThreadsPage"
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Labor05ThreadsPage } from "@/prog3_labor_poc/src/Labor05ThreadsPage";
 
   
 export function Home() {
