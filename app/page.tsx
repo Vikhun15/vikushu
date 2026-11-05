@@ -4,10 +4,8 @@ import { useState } from "react";
 import RHBtn from "./rightHandBtns";
 import LHBtn from "./leftHandBtns";
 import MainContent from "./mainContent";
-import {Labor05ThreadsPage} from "../prog3_labor_poc/src/Labor05ThreadsPage"
-
   
-export function Home() {
+export default function Home() {
   const [activeTab, setActiveTab] = useState("home");
 
   return (
@@ -21,17 +19,5 @@ export function Home() {
 
       <MainContent activeTab={activeTab} />
     </div>
-  );
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        
-        <Route path="/bop3" element={<Labor05ThreadsPage />} />
-      </Routes>
-    </BrowserRouter>
   );
 }
