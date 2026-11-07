@@ -1,0 +1,1209 @@
+
+<!doctype html>
+<html lang="hu" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://vikus.hu/bop3/labor07/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../labor08/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/iit_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Labor 07 - Szálkezelés - BMEVIIIAB00 — A programozás alapjai 3.</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#labor-07-java-thread-labor" class="md-skip">
+          Kihagyás
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Élőfej">
+    <a href=".." title="BMEVIIIAB00 — A programozás alapjai 3." class="md-header__button md-logo" aria-label="BMEVIIIAB00 — A programozás alapjai 3." data-md-component="logo">
+      
+  <img src="../assets/iit_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BMEVIIIAB00 — A programozás alapjai 3.
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Labor 07 - Szálkezelés
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Váltás sötét módra"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Váltás sötét módra" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Váltás világos módra"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Váltás világos módra" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Keresés" placeholder="Keresés" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Keresés">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Törlés" aria-label="Törlés" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Keresés inicializálása
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Lapok" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tudnivalók
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Laborok
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../nhf/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Házi feladat
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigáció" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="BMEVIIIAB00 — A programozás alapjai 3." class="md-nav__button md-logo" aria-label="BMEVIIIAB00 — A programozás alapjai 3." data-md-component="logo">
+      
+  <img src="../assets/iit_logo.png" alt="logo">
+
+    </a>
+    BMEVIIIAB00 — A programozás alapjai 3.
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tudnivalók
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laborok
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Laborok
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labor 07 - Szálkezelés
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labor 07 - Szálkezelés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tartalomjegyzék">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tartalomjegyzék
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bevezeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bevezető és Előkészületek
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alapfeladatok
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alapfeladatok">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Producer osztály
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Producer osztály szállal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fifo puffer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Consumer osztály
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sebességarányok
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Szálkezelés delegálással
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Több termelő és fogyasztó
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Szálak jellemzői
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiegeszito-feladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiegészítő feladatok (Előadásanyag alapján)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiegészítő feladatok (Előadásanyag alapján)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Szabályos leállítás, Démon szálak és Szálbiztos kollekciók
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imsc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iMSc Feladat (1 iMSc pont)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="iMSc Feladat (1 iMSc pont)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Szálak ütemezett indítása Executor-ral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ellenorzolista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokális beadási ellenőrzőlista
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labor08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labor 08 - Swing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nhf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Házi feladat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tartalomjegyzék">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tartalomjegyzék
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bevezeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bevezető és Előkészületek
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alapfeladatok
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alapfeladatok">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Producer osztály
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Producer osztály szállal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fifo puffer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Consumer osztály
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sebességarányok
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Szálkezelés delegálással
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Több termelő és fogyasztó
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Szálak jellemzői
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiegeszito-feladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kiegészítő feladatok (Előadásanyag alapján)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiegészítő feladatok (Előadásanyag alapján)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Szabályos leállítás, Démon szálak és Szálbiztos kollekciók
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imsc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iMSc Feladat (1 iMSc pont)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="iMSc Feladat (1 iMSc pont)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Szálak ütemezett indítása Executor-ral
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ellenorzolista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokális beadási ellenőrzőlista
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="labor-07-java-thread-labor">Labor 07 - Java Thread labor<a class="headerlink" href="#labor-07-java-thread-labor" title="Permanent link">¶</a></h1>
+<h2 id="bevezeto">Bevezető és Előkészületek<a class="headerlink" href="#bevezeto" title="Permanent link">¶</a></h2>
+<p>Készítette: László Zoltán (2015) és Goldschmidt Balázs (2016), BME IIT. </p>
+<p>A feladatok megoldásához felhasználandó osztályok (<code>Thread</code>, <code>Object</code>, stb.) leírásait az alábbi URL-en találod meg: <a href="http://download.oracle.com/javase/8/docs/api/">http://download.oracle.com/javase/8/docs/api/</a></p>
+<ul>
+<li><strong>Projekt neve:</strong> <code>ThreadLabor</code></li>
+<li><strong>Java csomag (package):</strong> <code>hu.bme.iit.prog3.threads</code></li>
+<li><strong>Beadás módja:</strong> helyszíni bemutatás (<code>f1.png</code> – <code>f10.png</code>)</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Nincs feltöltés! (Lokális ellenőrzés)</p>
+<p>Ezen a laboron <strong>nincs GitHub vagy Moodle feltöltés</strong>! A feladatokhoz tartozó képernyőképeket közvetlenül a gépeden (ajánlottan a <code>ThreadLabor</code> projekt gyökerébe) mentsd el <code>f1.png</code>, <code>f2.png</code>, stb. néven.</p>
+<p><strong>Minden képernyőképen látszódjon a Neptun-kódod kommentként a forráskódban!</strong> A laborvezető a gépednél fogja ellenőrizni a megoldást.</p>
+</div>
+<hr />
+<h2 id="feladatok">Alapfeladatok<a class="headerlink" href="#feladatok" title="Permanent link">¶</a></h2>
+<h3 id="feladat-1">1. Producer osztály<a class="headerlink" href="#feladat-1" title="Permanent link">¶</a></h3>
+<p>Készíts egy <code>Producer</code> osztályt! Az osztálynak legyen egy <code>void go()</code> metódusa, amely végtelen ciklusban másodpercenként üzenetet ír ki a standard outputra, a konstruktorában pedig vegyen át egy <code>String</code>-et.</p>
+<p>A kipróbáláshoz készíts egy <code>Application</code> osztályt, aminek a <code>main</code> metódusa (a program belépési pontja) elindít egy <code>Producer</code>-t!</p>
+<p><strong>Korlátozások:</strong></p>
+<ul>
+<li>A várakozást a <code>Thread</code> osztály <code>sleep</code> metódusával valósítsd meg, mert így az objektum nem tartja magánál a CPU-t, nem történik foglalva várakozás (<em>busy-wait</em>).</li>
+<li>A kiírt üzenet a következő formátumú legyen: <code>&lt;szoveg&gt; &lt;szam&gt; &lt;ido&gt;</code>, ahol:<ul>
+<li><code>&lt;szoveg&gt;</code>: az objektum konstruktorában átadott <code>String</code></li>
+<li><code>&lt;szam&gt;</code>: a kiírás sorszáma (0-ról indul)</li>
+<li><code>&lt;ido&gt;</code>: a kiírás ideje (a millisec-ben mért rendszeridő utolsó 5 jegye, javaslat: <code>Date</code> object <code>getTime()</code>, vagy <code>System.currentTimeMillis()</code> metódus)</li>
+</ul>
+</li>
+</ul>
+<p>Egy példa futás eredménye:</p>
+<div class="highlight"><span class="filename">Konzol</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>demo 0 69562
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>demo 1 70562
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>demo 2 71562
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>...
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong>, amelyen látszik a <strong>Producer és az Application kódja</strong> (Neptun-kóddal kommentben), valamint a <strong>konzol</strong> a másodpercenként kiírt üzenetekkel.</p>
+<p>Fájlnév a projekt gyökerében: <code>f1.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-2">2. Producer osztály szállal<a class="headerlink" href="#feladat-2" title="Permanent link">¶</a></h3>
+<p>Módosítsd úgy a fenti <code>Producer</code>-t, hogy önálló szálként tudjon futni! A két tanult lehetőség közül használd az öröklést (<code>extends Thread</code>)!</p>
+<p>Módosítsd úgy az <code>Application</code> osztályt, hogy a <code>main</code> metódus fél másodperc különbséggel elindít két <code>Producer</code> szálat!</p>
+<details class="info">
+<summary>Emlékeztető az előadásból: start() vs. run()</summary>
+<p>Minden szál örököl egy <code>void start()</code> metódust, amely elvégzi a szükséges inicializálást, majd külön szálon futtatja a <code>run()</code> metódust. Maga a <code>run()</code> csak a belépési pont, közvetlenül meghívva nem indít új szálat!</p>
+</details>
+<p>Egy példa futás eredménye:</p>
+<div class="highlight"><span class="filename">Konzol</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>elso 0 54796
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>masodik 0 55281
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>elso 1 55796
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>masodik 1 56296
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>elso 2 56796
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>masodik 2 57296
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>...
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong>szálként futó Producer</strong> és az <strong>Application kódjáról</strong>, valamint a konzolról, ahol a két szál fél másodperc különbséggel írja ki az üzeneteket.</p>
+<p>Fájlnév a projekt gyökerében: <code>f2.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-3">3. Fifo puffer<a class="headerlink" href="#feladat-3" title="Permanent link">¶</a></h3>
+<p>Készíts egy maximum 10 elemű, <code>String</code>-eket tároló, konkurens működésű <code>Fifo</code> osztályt, amelynek metódusai:</p>
+<ul>
+<li><code>void put(String)</code>: A paraméterként kapott <code>String</code>-et berakja a <code>Fifo</code>-ba. Ha a <code>Fifo</code> tele van, akkor a futtató szál korlátlan ideig várakozik és csak akkor ébred fel, ha a puffer tartalma változik.</li>
+<li><code>String get()</code>: Visszaadja és a <code>Fifo</code>-ból törli a legöregebb elemet. Ha a <code>Fifo</code> üres, akkor a futtató szál korlátlan ideig várakozik és csak akkor ébred fel, ha a puffer tartalma változik.</li>
+</ul>
+<p>Javaslat: a tároláshoz használd a <code>LinkedList&lt;String&gt;</code> osztályt.</p>
+<p>A <code>Fifo</code> puffer legyen szálbiztos, vagyis egy időben csak egy szál futtathassa a metódusait (<code>synchronized</code>)! Minden kötelezően kezelendő kivételt (<code>InterruptedException</code>) adj tovább a hívónak! Ne felejtsd el, hogy a várakozással (<code>wait()</code>) és értesítéssel (<code>notify()</code> / <code>notifyAll()</code>) kapcsolatos metódusokat csak akkor szabad meghívni, ha a futó szálnak kizárólagos futtatási joga van a használt objektumra (belépett az objektum monitorába).</p>
+<p>Módosítsd a 2. feladatban készült <code>Producer</code> osztályt az alábbiak szerint:</p>
+<ul>
+<li>A konstruktorban a <code>Producer</code> kap egy <code>Fifo</code>-t is.</li>
+<li>A <code>&lt;szoveg&gt; &lt;szam&gt;</code> üzenetet tegye be a <code>Fifo</code>-ba <code>put</code> metódussal!</li>
+<li>A <code>Fifo</code>-ba történő beírást követően a standard outputra írja ki: <code>produced &lt;szoveg&gt; &lt;szam&gt; &lt;ido&gt;</code></li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong>Fifo osztály kódjáról</strong> és a <strong>produced … kimenetet</strong> mutató konzolról.</p>
+<p>Fájlnév a projekt gyökerében: <code>f3.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-4">4. Consumer osztály<a class="headerlink" href="#feladat-4" title="Permanent link">¶</a></h3>
+<p>Készíts egy <code>Consumer</code> osztályt a <code>Fifo</code> végtelen ciklusban történő olvasására!</p>
+<ul>
+<li>A <code>Consumer</code> szálként tudjon futni.</li>
+<li>A konstruktorban kap egy <code>f</code> <code>Fifo</code>-t, egy <code>s</code> <code>String</code>-et és egy <code>n</code> <code>int</code>-et.</li>
+<li>A <code>Consumer</code> az <code>f</code> <code>get</code>-jét használva <code>String</code>-eket olvas. Az olvasást követően a standard outputra írja ki: <code>consumed &lt;s&gt; &lt;olvasott string&gt; &lt;ido&gt;</code></li>
+<li>Ezután az <code>n</code> paraméternek megfelelő ideig alszik, majd újra kezdi a ciklust.</li>
+</ul>
+<p>Módosítsd az <code>Application</code> <code>main</code>-jét, amelyben létrehozol egy <code>Fifo</code>-t, majd külön-külön szálon elindítasz egy-egy <code>Producer</code>-t és <code>Consumer</code>-t!</p>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong>Consumer osztály kódjáról</strong> és a <strong>konzolról</strong>, ahol látszanak a produced és a consumed sorok.</p>
+<p>Fájlnév a projekt gyökerében: <code>f4.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-5">5. Sebességarányok<a class="headerlink" href="#feladat-5" title="Permanent link">¶</a></h3>
+<p>Módosítsd úgy a <code>Producer</code>-t, hogy konstruktor paraméterként meg lehessen adni a várakozási idejét! Indítsd a <code>Producer</code> és a <code>Consumer</code> objektumokat eltérő várakozási értékekkel! Mit tapasztalsz? Ha hibát észlelsz, javítsd az algoritmust.</p>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong>paraméterezett Producer kódjáról</strong> és az <strong>eltérő sebességű futás konzolos kimenetéről</strong>.</p>
+<p>Fájlnév a projekt gyökerében: <code>f5.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-6">6. Szálkezelés delegálással<a class="headerlink" href="#feladat-6" title="Permanent link">¶</a></h3>
+<p>A <code>Producer</code>-t írd át úgy, hogy a <code>Thread</code>-ből való származtatás helyett a <code>Runnable</code> interfészt implementálja (<code>implements Runnable</code>)! Próbáld ki az alkalmazást a 4. feladat szerint (indítás: <code>new Thread(producer).start()</code>)!</p>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong>Runnable implementációról</strong> és az alkalmazás konzolos kimenetéről.</p>
+<p>Fájlnév a projekt gyökerében: <code>f6.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-7">7. Több termelő és fogyasztó<a class="headerlink" href="#feladat-7" title="Permanent link">¶</a></h3>
+<p>Az <code>Application</code>-ben példányosíts több <code>Producer</code>-t és <code>Consumer</code>-t! Legyen 3 db <code>Producer</code> 1000-1000 ms várakozási idővel, és 4 db <code>Consumer</code> 100-100 ms várakozási idővel. Indítsd őket közvetlenül egymás után! Mit tapasztalsz? Ha problémát észlelsz, akkor javítsd a hibásan implementált algoritmust!</p>
+<p>Fix várakozási idők helyett próbálkozhatsz véletlen időkkel is. Véletlen szám generálásához használd a <code>Math.random()</code> metódust, vagy a <code>java.util.Random</code> osztályt!</p>
+<details class="warning">
+<summary>Tipp: Miért dobhat kivételt vagy fagyhat le több szálnál?</summary>
+<ul>
+<li>Győződj meg róla, hogy a <code>Fifo</code>-ban a <code>wait()</code> hívások <strong><code>while</code> ciklusban</strong> (nem pedig <code>if</code> feltételben) szerepelnek, így a felébredő szál mindig újraellenőrzi a puffer állapotát!</li>
+<li>Ébresztéskor <code>notify()</code> helyett használd a <strong><code>notifyAll()</code></strong> metódust, amely az összes várakozó szálat felébreszti!</li>
+</ul>
+</details>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> az <strong>Application kódjáról</strong> és a <strong>3 Producer + 4 Consumer</strong> együttes futásának konzolos kimenetéről.</p>
+<p>Fájlnév a projekt gyökerében: <code>f7.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-8">8. Szálak jellemzői<a class="headerlink" href="#feladat-8" title="Permanent link">¶</a></h3>
+<p>Módosítsd a <code>Fifo</code> osztályt az alábbiak szerint! A <code>Fifo</code> osztályban mind a <code>put</code>, mind a <code>get</code> metódus írja ki a metódus nevét, valamint a metódust futtató szál azonosítóját! Használd a <code>Thread</code> osztály metódusait (<code>Thread.currentThread().getId()</code>, <code>getName()</code>)!</p>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong>kibővített Fifo kódjáról</strong> és a <strong>metódusneveket és szálazonosítókat kiíró konzolról</strong>.</p>
+<p>Fájlnév a projekt gyökerében: <code>f8.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h2 id="kiegeszito-feladatok">Kiegészítő feladatok (Előadásanyag alapján)<a class="headerlink" href="#kiegeszito-feladatok" title="Permanent link">¶</a></h2>
+<h3 id="feladat-9">9. Szabályos leállítás, Démon szálak és Szálbiztos kollekciók<a class="headerlink" href="#feladat-9" title="Permanent link">¶</a></h3>
+<p>A <code>Thread.stop()</code> metódus kivezetés alatt áll, helyette saját leállító mechanizmust kell implementálnunk. Egészítsd ki a programot az előadáson tanult életciklus-kezelési elemekkel:</p>
+<ol>
+<li><strong>Szabályos leállítás (<code>volatile</code> és <code>interrupt</code>):</strong><ul>
+<li>Vegyél fel a <code>Producer</code> osztályba egy <code>private volatile boolean stopSignal = false;</code> attribútumot és egy <code>public void stopProducer()</code> metódust, amely <code>true</code>-ra állítja azt! A <code>volatile</code> kulcsszó garantálja, hogy az attribútum elérése atomi és szinkronizált legyen a szálak memóriagyorsítótárai között.</li>
+<li>A <code>go()</code> metódus végtelen ciklusa <code>while (!stopSignal)</code> feltétellel fusson!</li>
+<li>Mivel a szál <code>wait()</code> vagy <code>sleep()</code> hívásban is várakozhat, a leállításkor hívd meg a szálon az <code>interrupt()</code> metódust is, ami kívülről kizökkenti a várakozó szálat és <code>InterruptedException</code>-t eredményez!</li>
+</ul>
+</li>
+<li><strong>Démon szálak és bevárás (<code>setDaemon</code> és <code>join</code>):</strong><ul>
+<li>Az <code>Application</code>-ben a <code>Consumer</code> szálakat indítás előtt állítsd be démon (háttér) szálnak a <code>setDaemon(true)</code> metódussal! Amikor a JVM megáll (mert minden normál szál befejeződött), a démon szálakat automatikusan kilövi.</li>
+<li>A <code>main</code> szálban 5 másodperc futás után állítsd le a <code>Producer</code> szálakat, majd a <code>join()</code> metódussal várd meg, amíg mindegyik <code>Producer</code> szál szabályosan véget ér!</li>
+</ul>
+</li>
+<li><strong>Eseménynaplózás (<code>CopyOnWriteArrayList</code>):</strong><ul>
+<li>Hozz létre egy közös <code>CopyOnWriteArrayList&lt;String&gt;</code> (vagy <code>Collections.synchronizedList</code>) listát, amelybe minden <code>Producer</code> szál a leállásakor beír egy üzenetet (pl. <code>"prod1 leállt"</code>). A <code>main</code> metódus a <code>join()</code> után írja ki a lista tartalmát!</li>
+</ul>
+</li>
+</ol>
+<div class="highlight"><span class="filename">Producer.java (Kiegészített részlet)</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">private</span><span class="w"> </span><span class="kd">volatile</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">stopSignal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">stopProducer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">stopSignal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">go</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">stopSignal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">            </span><span class="c1">// Fifo.put és sleep...</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="c1">// Kizökkentés (interrupt) esetén kilépünk a ciklusból</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="n">shutdownLog</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" szabályosan leállt."</span><span class="p">);</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong>, amelyen látszik a <code>volatile stopSignal</code>, a <code>setDaemon(true)</code>, a <code>join()</code> és a <code>CopyOnWriteArrayList</code> használata a kódban, valamint a konzolon a szabályos leállás eredménye!</p>
+<p>Fájlnév a projekt gyökerében: <code>f9.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h2 id="imsc">iMSc Feladat (1 iMSc pont)<a class="headerlink" href="#imsc" title="Permanent link">¶</a></h2>
+<h3 id="feladat-10">10. Szálak ütemezett indítása Executor-ral<a class="headerlink" href="#feladat-10" title="Permanent link">¶</a></h3>
+<p>Készítette: Goldschmidt Balázs, BME IIT, 2016.</p>
+<ul>
+<li>Módosítsd úgy a <code>Producer</code> és <code>Consumer</code> osztályokat (vagy készíts <code>SingleProducer</code> / <code>SingleConsumer</code> osztályokat), hogy <strong>ne ciklikusan fussanak</strong>, hanem <strong>egyszeri futás után álljanak le</strong>.</li>
+<li>A leállás előtt az alvási paraméterben megadott ideig hajtsanak végre alvást (ezzel imitáljuk a hosszabb ideig tartó futást).</li>
+<li>Hozz létre egy-egy <code>ScheduledThreadPoolExecutor</code>-t a producerek és a consumerek elindításához. A pool-okban <strong>10-10 szálnak legyen hely</strong>.</li>
+<li>Ütemezd a végrehajtást úgy (<code>execute</code> metódus), hogy az executoroknak producer és consumer objektumokat adsz (<strong>15-öt külön-külön mindkettőnek</strong>).</li>
+<li>A végrehajtási idők és az indítási periódusok legyenek olyanok, hogy <strong>10 szál végrehajtása tovább tartson, mint 10 szál együttes újraindítási ideje</strong> (pl. 2000 ms alvási idő a szálakban, 100 ms szünet a beküldések között).</li>
+<li>Figyeld meg a működést!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (1 iMSc pont)</p>
+<p>Készíts egy <strong>képernyőképet</strong> az <strong>Executor alapú ütemező kódjáról</strong> és a <strong>konzolos kimenetről</strong>, ahol megfigyelhető a 10 szálas pool telítődése és a 11–15. feladatok késleltetett lefutása!</p>
+<p>Fájlnév a projekt gyökerében: <code>f10.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h2 id="ellenorzolista">Lokális beadási ellenőrzőlista<a class="headerlink" href="#ellenorzolista" title="Permanent link">¶</a></h2>
+<p>Pipáld ki az elkészült feladatokat (az állapotot a böngésződ automatikusan elmenti)! Ha minden megvan, szólj a laborvezetőnek, aki a gépednél fogja ellenőrizni a fájlokat:</p>
+<div id="lab-progress-banner" style="font-weight: 600; margin-bottom: 1rem;"></div>
+
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f1.png</code> Producer osztály <code>go()</code> metódussal, kimenet másodpercenként.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f2.png</code> Két Producer szál fél másodperc különbséggel.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f3.png</code> Fifo osztály és a Producer <code>produced …</code> kimenete.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f4.png</code> Consumer szál és a <code>consumed …</code> kimenet egy Producerrel.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f5.png</code> Eltérő várakozási idejű Producer és Consumer (és a javított algoritmus).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f6.png</code> <code>Runnable</code>-t implementáló Producer a 4. feladat szerint kipróbálva.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f7.png</code> 3 Producer és 4 Consumer együtt futtatva.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f8.png</code> Fifo <code>put</code>/<code>get</code> metódusnevet és szálazonosítót kiíró kimenete.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f9.png</code> Kiegészítő feladat: <code>volatile stopSignal</code>, <code>interrupt()</code>, <code>setDaemon()</code>, <code>join()</code> és <code>CopyOnWriteArrayList</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f10.png</code> (iMSc) <code>ScheduledThreadPoolExecutor</code> 10-10 szállal, 15-15 feladattal.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>Java Kód</code> A megírt, fordítható és futtatható Java forráskódok megnyitva az IDE-ben (Neptun-kóddal).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Vissza a tetejére
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; BME VIK Irányítástechnika és Informatika Tanszék (IIT)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "V\u00e1g\u00f3lapra m\u00e1solva", "clipboard.copy": "M\u00e1sol\u00e1s v\u00e1g\u00f3lapra", "search.result.more.one": "1 tov\u00e1bbi tal\u00e1lat az oldalon", "search.result.more.other": "# tov\u00e1bbi tal\u00e1lat az oldalon", "search.result.none": "Nincs tal\u00e1lat", "search.result.one": "1 egyez\u0151 dokumentum", "search.result.other": "# egyez\u0151 dokumentum", "search.result.placeholder": "Keres\u00e9shez \u00edrj ide valamit", "search.result.term.missing": "\u00dcres", "select.version": "Verzi\u00f3v\u00e1lt\u00e1s"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../javascripts/checklist.js"></script>
+      
+    
+  </body>
+</html>

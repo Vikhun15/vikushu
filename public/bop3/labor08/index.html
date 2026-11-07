@@ -1,0 +1,1240 @@
+
+<!doctype html>
+<html lang="hu" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://vikus.hu/bop3/labor08/">
+      
+      
+        <link rel="prev" href="../labor07/">
+      
+      
+        <link rel="next" href="../nhf/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/iit_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Labor 08 - Swing - BMEVIIIAB00 — A programozás alapjai 3.</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#labor-08-java-swing-alapok-es-alacsony-szintu-grafika" class="md-skip">
+          Kihagyás
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Élőfej">
+    <a href=".." title="BMEVIIIAB00 — A programozás alapjai 3." class="md-header__button md-logo" aria-label="BMEVIIIAB00 — A programozás alapjai 3." data-md-component="logo">
+      
+  <img src="../assets/iit_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BMEVIIIAB00 — A programozás alapjai 3.
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Labor 08 - Swing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Váltás sötét módra"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Váltás sötét módra" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Váltás világos módra"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Váltás világos módra" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Keresés" placeholder="Keresés" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Keresés">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Törlés" aria-label="Törlés" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Keresés inicializálása
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Lapok" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tudnivalók
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../labor07/" class="md-tabs__link">
+          
+  
+  
+  Laborok
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../nhf/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Házi feladat
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigáció" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="BMEVIIIAB00 — A programozás alapjai 3." class="md-nav__button md-logo" aria-label="BMEVIIIAB00 — A programozás alapjai 3." data-md-component="logo">
+      
+  <img src="../assets/iit_logo.png" alt="logo">
+
+    </a>
+    BMEVIIIAB00 — A programozás alapjai 3.
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tudnivalók
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laborok
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Laborok
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labor07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labor 07 - Szálkezelés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labor 08 - Swing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labor 08 - Swing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tartalomjegyzék">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tartalomjegyzék
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bevezeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bevezető és Előkészületek
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alapfeladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kötelező alapfeladatok (1–4. feladat)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kötelező alapfeladatok (1–4. feladat)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Caesar-kódolás
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. JFrame ablak létrehozása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Elrendezés (Layout)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Listenerek (Eseménykezelés)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tovabbi-feladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        További Swing feladatok (5–7. feladat)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="További Swing feladatok (5–7. feladat)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adapterek (KeyAdapter)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DocumentListener
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Másik irányba kódolás (FocusListener)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imsc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iMSc Feladatok — Alacsony szintű grafika
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="iMSc Feladatok — Alacsony szintű grafika">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imsc-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        i. Alapprogram megismerése
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ii. Vonalrajzolás (LineDraw)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iii. Körrajzolás (CircleDraw)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iv. Színváltás (ColorChanger)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v. Görberajzolás (CurveDraw)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ellenorzolista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokális beadási ellenőrzőlista
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nhf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Házi feladat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tartalomjegyzék">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tartalomjegyzék
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bevezeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bevezető és Előkészületek
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alapfeladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kötelező alapfeladatok (1–4. feladat)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kötelező alapfeladatok (1–4. feladat)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Caesar-kódolás
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. JFrame ablak létrehozása
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Elrendezés (Layout)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Listenerek (Eseménykezelés)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tovabbi-feladatok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        További Swing feladatok (5–7. feladat)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="További Swing feladatok (5–7. feladat)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feladat-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adapterek (KeyAdapter)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DocumentListener
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feladat-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Másik irányba kódolás (FocusListener)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imsc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iMSc Feladatok — Alacsony szintű grafika
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="iMSc Feladatok — Alacsony szintű grafika">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imsc-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        i. Alapprogram megismerése
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ii. Vonalrajzolás (LineDraw)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iii. Körrajzolás (CircleDraw)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iv. Színváltás (ColorChanger)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imsc-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v. Görberajzolás (CurveDraw)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ellenorzolista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lokális beadási ellenőrzőlista
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="labor-08-java-swing-alapok-es-alacsony-szintu-grafika">Labor 08 - Java Swing alapok és alacsony szintű grafika<a class="headerlink" href="#labor-08-java-swing-alapok-es-alacsony-szintu-grafika" title="Permanent link">¶</a></h1>
+<h2 id="bevezeto">Bevezető és Előkészületek<a class="headerlink" href="#bevezeto" title="Permanent link">¶</a></h2>
+<p>Készítette: Hartung István (Swing alapok, 2015) és Goldschmidt Balázs (Alacsony szintű grafika iMSc, 2015), BME IIT. </p>
+<p>A feladatok megoldásához felhasználandó osztályok leírásait az alábbi URL-eken találod meg:</p>
+<ul>
+<li>Java SE 8 API dokumentáció: <a href="http://docs.oracle.com/javase/8/docs/api/">http://docs.oracle.com/javase/8/docs/api/</a></li>
+<li><code>javax.swing.JFrame</code>: <a href="http://download.oracle.com/javase/6/docs/api/javax/swing/JFrame.html">http://download.oracle.com/javase/6/docs/api/javax/swing/JFrame.html</a></li>
+<li>
+<p><code>java.awt.Graphics</code> (iMSc): <a href="http://docs.oracle.com/javase/8/docs/api/java/awt/Graphics.html">http://docs.oracle.com/javase/8/docs/api/java/awt/Graphics.html</a></p>
+</li>
+<li>
+<p><strong>Projekt neve:</strong> <code>SwingLabor</code> (Alapfeladatok) / <code>LowGraphLabor</code> (iMSc)</p>
+</li>
+<li><strong>Java csomag (package):</strong> <code>hu.bme.iit.prog3.swing</code></li>
+<li><strong>Teljesítési követelmény:</strong> Az első 4 feladat megoldása a labor teljesítésének feltétele. A többi feladatot érdemes legkésőbb otthon befejezni.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Nincs feltöltés! (Lokális ellenőrzés)</p>
+<p>Ezen a laboron <strong>nincs GitHub vagy Moodle feltöltés</strong>! A feladatokhoz tartozó képernyőképeket közvetlenül a gépeden (ajánlottan a projekt gyökerébe) mentsd el <code>f1.png</code>, <code>f2.png</code>, stb. néven.</p>
+<p><strong>Minden képernyőképen látszódjon a Neptun-kódod kommentként a forráskódban (vagy az ablak címsorában)!</strong> A laborvezető a gépednél fogja ellenőrizni a megoldást.</p>
+</div>
+<hr />
+<h2 id="alapfeladatok">Kötelező alapfeladatok (1–4. feladat)<a class="headerlink" href="#alapfeladatok" title="Permanent link">¶</a></h2>
+<h3 id="feladat-1">1. Caesar-kódolás<a class="headerlink" href="#feladat-1" title="Permanent link">¶</a></h3>
+<p>Írj egy olyan függvényt, amely Caesar-kódolást valósít meg az angol ABC nagybetűivel (amennyiben a bemenet nem nagybetűs, alakítsd azzá): <a href="http://hu.wikipedia.org/wiki/Caesar-rejtjel">http://hu.wikipedia.org/wiki/Caesar-rejtjel</a></p>
+<p>A függvény fejléce:</p>
+<div class="highlight"><span class="filename">Caesar kódoló metódus</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">caesarCode</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">offset</span><span class="p">)</span>
+</code></pre></div>
+<p>A függvény egyik bemeneti paramétere legyen a kódolni kívánt <code>String</code>, a másik pedig az eltolódás mértéke karakterben megadva. Pl. <code>'K'</code> esetén <code>A -&gt; K</code> kódolást csináljon. Figyelj arra, hogy a <code>'Z'</code> karakter után az <code>'A'</code> következzen! A függvény működését teszteld is!</p>
+<div class="admonition tip">
+<p class="admonition-title">Segítség a karakterkódokhoz</p>
+<ul>
+<li>A <code>'Z'</code> karakterkódja: <code>90</code> (az <code>'A'</code> karakterkódja: <code>65</code>).</li>
+<li>Az angol ABC <code>26</code> betűs.</li>
+<li>Az eltolás mértéke kiszámítható: <code>int shift = Character.toUpperCase(offset) - 'A';</code>, majd minden nagybetűs karakterre: <code>(char) ('A' + (ch - 'A' + shift) % 26)</code>.</li>
+</ul>
+</div>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (Kötelező)</p>
+<p>Készíts egy <strong>képernyőképet</strong>, amelyen látszik a <strong><code>caesarCode</code> függvény megvalósítása</strong> (Neptun-kóddal kommentben) és egy rövid konzolos teszt kimenete!</p>
+<p>Fájlnév a projekt gyökerében: <code>f1.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-2">2. JFrame ablak létrehozása<a class="headerlink" href="#feladat-2" title="Permanent link">¶</a></h3>
+<p>Készítsd el első ablakodat (az osztály neve legyen <code>CaesarFrame</code>). Ehhez a <code>JFrame</code> osztályból való leszármazás (<code>extends JFrame</code>) szükséges. Olvasd át ehhez az osztály API-ját!</p>
+<ul>
+<li>Az osztály konstruktorában gondoskodj arról, hogy ha a felhasználó az ablak sarkában levő X-re kattint, akkor az alkalmazás be is záródjon, ne maradjon futva a háttérben! Ehhez használd a <code>setDefaultCloseOperation(EXIT_ON_CLOSE)</code> függvényt!</li>
+<li>Keresd meg azt a függvényt (<code>setTitle</code>), amivel az ablak címsorában levő szöveget lehet beállítani, ezt állítsd a <code>"SwingLab"</code> karaktersorozatra!</li>
+<li>Állítsd be az ablak méretét <code>400x110</code> pixelesre (<code>setSize(400, 110)</code>), és állítsd be, hogy ne lehessen átméretezni (<code>setResizable(false)</code>)!</li>
+<li>Az ablak megjelenítéséhez a <code>main</code> függvényben példányosítsd az osztályt, és hívd meg azt a metódust, amely láthatóvá teszi az ablakot (<code>setVisible(true)</code>)!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (Kötelező)</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong><code>CaesarFrame</code> konstruktoráról</strong> és a megjelenő üres <code>400x110</code>-es <code>"SwingLab"</code> ablakról!</p>
+<p>Fájlnév a projekt gyökerében: <code>f2.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-3">3. Elrendezés (Layout)<a class="headerlink" href="#feladat-3" title="Permanent link">¶</a></h3>
+<p>Vizsgáld meg a Java-ban található főbb elrendezéseket (<code>Layout</code>), különös tekintettel az egyszerűbb <code>BorderLayout</code>, <code>FlowLayout</code> és <code>GridLayout</code> osztályokra: <a href="http://download.oracle.com/javase/tutorial/uiswing/layout/visual.html">http://download.oracle.com/javase/tutorial/uiswing/layout/visual.html</a></p>
+<p>Hozd létre az alábbi felépítésű ablakot:</p>
+<ul>
+<li><strong>Felső <code>JPanel</code> (<code>FlowLayout</code>):</strong> tartalmaz egy <code>JComboBox</code>-ot (A–Z betűkkel), egy <code>20</code> karakter széles bemeneti <code>JTextField</code>-et, és egy <code>"Code!"</code> feliratú <code>JButton</code>-t.</li>
+<li><strong>Alsó <code>JPanel</code> (<code>FlowLayout</code> vagy <code>BorderLayout</code>):</strong> tartalmaz egy <code>"Output:"</code> feliratú <code>JLabel</code>-t és egy <code>20</code> karakter széles kimeneti <code>JTextField</code>-et.</li>
+</ul>
+<p><strong>Megvalósítási lépések:</strong></p>
+<ul>
+<li>A következő osztályokból érdemes a <code>CaesarFrame</code> osztályban <code>private</code> láthatóságú tagváltozókat létrehozni (a későbbi feladatok miatt): a felső és alsó <code>JTextField</code> (<code>new JTextField(20)</code>), a <code>JButton</code> és a <code>JComboBox</code>. A többi elemet (<code>JPanel</code>, <code>JLabel</code>) elegendő a konstruktorban létrehozni.</li>
+<li>A <code>JComboBox</code> létrehozása előtt egy <code>Object[]</code> (vagy <code>Character[]</code>) tömböt kell feltöltened az angol ABC nagybetűivel (<code>'A'</code>–<code>'Z'</code>), és célszerű ezt átadni a <code>JComboBox</code> konstruktorának.</li>
+<li>A <code>CaesarFrame</code> elrendezése legyen pl. <code>GridLayout(2, 1)</code> vagy <code>BorderLayout</code> (<code>NORTH</code> és <code>SOUTH</code> / <code>CENTER</code>), amelybe elhelyezed a felső és alsó <code>JPanel</code>-t.</li>
+<li>Állítsd be, hogy az alsó mezőt ne lehessen szerkeszteni (<code>setEditable(false)</code>)!</li>
+<li>Tedd az ablakot átméretezhetővé (<code>setResizable(true)</code>), és próbáld is ki ezt a funkciót!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (Kötelező)</p>
+<p>Készíts egy <strong>képernyőképet</strong> a felépített <strong>Swing felületről</strong> (a két panellel, legördülő listával, szövegmezőkkel és gombbal) és a hozzá tartozó kódrészletről!</p>
+<p>Fájlnév a projekt gyökerében: <code>f3.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-4">4. Listenerek (Eseménykezelés)<a class="headerlink" href="#feladat-4" title="Permanent link">¶</a></h3>
+<p>Definiálj a <code>CaesarFrame</code> osztályon belül egy belső osztályt (<code>private class OkButtonActionListener implements ActionListener</code>), hogy elérje a befogadó osztály attribútumait is.</p>
+<ul>
+<li>Ez a listener implementálja az <code>ActionListener</code> interfészt úgy, hogy a bekövetkezett esemény (<code>actionPerformed</code>) hatására a fölül levő szövegmezőbe beírt szöveget Caesar-kódolja a <code>JComboBox</code>-ban beállított karakter eltolással, és a kódolt szöveget jelenítse meg az alsó szövegmezőben!</li>
+<li>A feladat megoldásához használd a korábban elkészített <code>caesarCode</code> függvényt!</li>
+<li><strong>Segítség:</strong> a <code>JTextField</code>-nek vannak <code>getText()</code> és <code>setText(String s)</code> metódusai, a <code>JComboBox</code>-ban kiválasztott érték lekérdezéséhez a <code>getSelectedItem()</code> által visszaadott értéket kell karakterré (<code>(Character)</code> vagy <code>(char)</code>) kasztolni.</li>
+<li>Ennek az osztálynak egy példányát állítsd be a <code>JButton</code> eseményfigyelőjének (<code>addActionListener(new OkButtonActionListener())</code>) az ablak konstruktorában!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (Kötelező - 1–4. feladat teljesítése)</p>
+<p>Készíts egy <strong>képernyőképet</strong>, amelyen látszik az <strong><code>OkButtonActionListener</code> kódja</strong>, valamint a működő ablak, ahogy egy beírt szöveget gombnyomásra elkódol az alsó mezőbe!</p>
+<p>Fájlnév a projekt gyökerében: <code>f4.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h2 id="tovabbi-feladatok">További Swing feladatok (5–7. feladat)<a class="headerlink" href="#tovabbi-feladatok" title="Permanent link">¶</a></h2>
+<h3 id="feladat-5">5. Adapterek (<code>KeyAdapter</code>)<a class="headerlink" href="#feladat-5" title="Permanent link">¶</a></h3>
+<p>Valósítsd meg, hogy a felső szövegdobozban történt minden billentyűleütés esetén azonnal megtörténjen a kódolás!</p>
+<ul>
+<li>Hozz létre egy <code>InputFieldKeyListener</code> nevű belső osztályt, ami a <code>KeyAdapter</code> osztályból származik le (<code>extends KeyAdapter</code>), és felülírja a megfelelő eseménykezelő függvényt (pl. <code>keyTyped</code> vagy <code>keyPressed</code>)!</li>
+<li>Az így létrejövő osztályt add hozzá a felső bemeneti mezőhöz <code>KeyListener</code>-ként (<code>addKeyListener</code>)!</li>
+<li><strong>Milyen hibát tapasztalsz? Mi okozhatja ezt?</strong></li>
+</ul>
+<details class="warning">
+<summary>Magyarázat: Miért marad le egy karakterrel a <code>keyTyped</code>?</summary>
+<p>Amikor a <code>keyTyped</code> (vagy <code>keyPressed</code>) esemény lefut, a leütött karakter még nem került be a <code>JTextField</code> belső szövegmodelljébe (<code>Document</code>), így a <code>getText()</code> még az eggyel korábbi állapotot adja vissza! (A <code>keyReleased</code> már látná, de az egérrel való beillesztést vagy törlést az sem kezeli megbízhatóan.)</p>
+</details>
+<hr />
+<h3 id="feladat-6">6. DocumentListener<a class="headerlink" href="#feladat-6" title="Permanent link">¶</a></h3>
+<p>Javítsd ki az előző feladatot úgy, hogy minden szövegváltozásnál (gépelés, törlés, vágólapról beillesztés) helyesen és késleltetés nélkül működjön!</p>
+<ul>
+<li>Ehhez a <code>javax.swing.event.DocumentListener</code> interfész megvalósítása szükséges (<code>insertUpdate</code>, <code>removeUpdate</code>, <code>changedUpdate</code> metódusok).</li>
+<li><strong>Tipp:</strong> el kell kérni a felső <code>JTextField</code> modelljét a <code>getDocument().addDocumentListener(...)</code> hívással!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong><code>DocumentListener</code> implementációjáról</strong> és a gépelés közben azonnal frissülő kódolásról!</p>
+<p>Fájlnév a projekt gyökerében: <code>f5.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="feladat-7">7. Másik irányba kódolás (<code>FocusListener</code>)<a class="headerlink" href="#feladat-7" title="Permanent link">¶</a></h3>
+<p>Az alsó <code>JTextField</code>-et állítsd át, hogy szerkeszthető legyen (<code>setEditable(true)</code>), és valósítsd meg, hogy amennyiben a felhasználó oda ír be szöveget, és megnyomja a <code>"Code!"</code> feliratú gombot, akkor <strong>dekódolódjon</strong> az oda írt szöveg a felső mezőbe!</p>
+<p>Ehhez szükség van arra, hogy:</p>
+<ol>
+<li>Tudjuk, mikor melyik <code>JTextField</code>-ben jártunk utoljára – használj <code>FocusListener</code>-t (vagy <code>FocusAdapter</code>-t), amely eltárolja, melyik mező kapott utoljára fókuszt (<code>focusGained</code>)!</li>
+<li>Legyen dekódoló függvényünk (<code>caesarDecode</code>), és a felelősségek szétválasztásának elve (<em>Separation of Concerns</em>) szerint a GUI osztály ne tudjon a kódolás belső matematikai módjáról (szervezd ki a kódolást/dekódolást egy külön segédosztályba, pl. <code>CaesarCipher</code>)!</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong><code>FocusListener</code> és a dekódoló logika kódjáról</strong>, valamint a kétirányú kódolás működéséről!</p>
+<p>Fájlnév a projekt gyökerében: <code>f6.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h2 id="imsc">iMSc Feladatok — Alacsony szintű grafika<a class="headerlink" href="#imsc" title="Permanent link">¶</a></h2>
+<h3 id="imsc-1">i. Alapprogram megismerése<a class="headerlink" href="#imsc-1" title="Permanent link">¶</a></h3>
+<p>A kiindulási Eclipse projekt váza letölthető innen: <a href="../assets/files/low_graph_base.zip">low_graph_base.zip</a></p>
+<p>Az alapprogram (<code>low_graph_base.zip</code>) egy egyszerű Swing-es rajzoló alkalmazás:</p>
+<ul>
+<li><strong><code>Main</code>:</strong> létrehozza a <code>JFrame</code>-et, elhelyezi a gombokat és regisztrálja a listenereket.</li>
+<li><strong><code>MyCanvas</code>:</strong> a rajzoló felület, amely három képréteget kezel: <code>bottom</code> (a már véglegesített rajz), <code>top</code> (átlátszó réteg az egér húzása közbeni átmeneti alakzatoknak) és <code>image</code> (a képernyőre kirajzolandó összefésült kép).</li>
+<li><strong><code>Draw</code> és <code>RectDraw</code>:</strong> a <code>Draw</code> absztrakt ősosztály kezeli az egérműveleteket (<code>startx</code>, <code>starty</code>, <code>endx</code>, <code>endy</code>), és meghívja a leszármazottak <code>makeDraw(Graphics g)</code> metódusát (mint a <code>RectDraw</code>).</li>
+<li><strong><code>MouseListenerDelegator</code> és <code>ButtonListener</code>:</strong> a <code>MouseListenerDelegator</code> továbbítja az egérműveleteket az aktuálisan kiválasztott <code>Draw</code> példánynak, amelyet a <code>ButtonListener</code> cserél le gombnyomáskor a <code>setDelegate(...)</code> metódussal.</li>
+</ul>
+<p>Importáld az alapprogramot az IDE-be, és próbáld ki a téglalaprajzolást!</p>
+<hr />
+<h3 id="imsc-2">ii. Vonalrajzolás (<code>LineDraw</code>)<a class="headerlink" href="#imsc-2" title="Permanent link">¶</a></h3>
+<p>Készíts a <code>RectDraw</code> osztály forráskódja alapján <code>LineDraw</code> osztályt (<code>extends Draw</code>), amivel vonalat lehet rajzolni!</p>
+<ul>
+<li>A vonal a téglalaphoz hasonlóan csak akkor véglegesítődjön, ha elengedtük az egérgombot.</li>
+<li>A vonal kezdete a lenyomáskor eltárolt érték (<code>startx</code>, <code>starty</code>), vége az éppen aktuális kurzorpozíció (<code>endx</code>, <code>endy</code>) – használd a <code>g.drawLine(startx, starty, endx, endy)</code> metódust a <code>makeDraw(Graphics g)</code>-ben!</li>
+<li>Az osztály egy példányát a <code>ButtonListener</code> <code>actionPerformed</code> metódusában állítsd be a megfelelő gomb eseményének hatására (<code>mld.setDelegate(new LineDraw())</code>)!</li>
+</ul>
+<hr />
+<h3 id="imsc-3">iii. Körrajzolás (<code>CircleDraw</code>)<a class="headerlink" href="#imsc-3" title="Permanent link">¶</a></h3>
+<p>Készíts a <code>RectDraw</code> osztály forráskódja alapján <code>CircleDraw</code> osztályt (<code>extends Draw</code>), amivel kört lehet rajzolni!</p>
+<ul>
+<li>A kör a téglalaphoz hasonlóan csak akkor véglegesítődjön, ha elengedtük az egérgombot.</li>
+<li>A kör <strong>középpontja</strong> a lenyomáskor eltárolt érték (<code>startx</code>, <code>starty</code>), a kör <strong>pereme</strong> pedig mindig legyen az aktuális kurzorpozíción (<code>endx</code>, <code>endy</code>)!</li>
+<li><strong>Segítség:</strong> a sugár $r = \sqrt{(\text{endx} - \text{startx})^2 + (\text{endy} - \text{starty})^2}$, a befoglaló négyzet bal felső sarka pedig $(\text{startx} - r, \text{starty} - r)$, szélessége és magassága $2r$ (<code>g.drawOval(startx - r, starty - r, 2 * r, 2 * r)</code>).</li>
+<li>Regisztráld a <code>CircleDraw</code> példányt a <code>ButtonListener</code> <code>actionPerformed</code> metódusában!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (iMSc 1. rész)</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong><code>LineDraw</code> és <code>CircleDraw</code> osztályok kódjáról</strong>, valamint a rajzvászonról, amelyen látszanak a megrajzolt téglalapok, vonalak és körök!</p>
+<p>Fájlnév a projekt gyökerében: <code>f7.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h3 id="imsc-4">iv. Színváltás (<code>ColorChanger</code>)<a class="headerlink" href="#imsc-4" title="Permanent link">¶</a></h3>
+<p>Készíts színváltást lehetővé tevő komponenst (<code>ColorChanger</code>)!</p>
+<ul>
+<li>Valósítsa meg az <code>ActionListener</code> interfészt, és legyen a <code>"color"</code> nevű <code>JButton</code>-hoz regisztrálva.</li>
+<li>Ha a gombot megnyomják, jelenjen meg egy <code>JColorChooser</code> dialógusablak (<code>JColorChooser.showDialog(...)</code> metódus), és a kiválasztott szín legyen az új rajzoló szín.</li>
+<li>A rajzoló színt célszerű a <code>Draw</code> osztály statikus attribútumaként (<code>protected static Color color = Color.BLACK;</code>) eltárolni, hogy a <code>ColorChanger</code> kényelmesen hozzáférhessen, a rajzoló rutinok pedig beállíthassák (<code>g.setColor(color)</code>).</li>
+</ul>
+<hr />
+<h3 id="imsc-5">v. Görberajzolás (<code>CurveDraw</code>)<a class="headerlink" href="#imsc-5" title="Permanent link">¶</a></h3>
+<p>A fentiek alapján írj szabadkézi görberajzoló komponenst (<code>CurveDraw extends Draw</code>)!</p>
+<ul>
+<li>Ez a korábbi alakzatokkal ellentétben <strong>folyamatosan rajzoljon</strong> az egér húzása közben.</li>
+<li>Ehhez közvetlenül a <code>bottom</code> rétegre kell tenni az ábrát, vagyis a <code>makeDraw</code> mellett felül kell definiálni a <code>Draw</code> <code>mouseDragged</code> metódusát is úgy, hogy a <code>realDraw(arg0, canvas.getBottom())</code> hívás után az előző pontot frissítse az aktuálisra (<code>startx = endx; starty = endy;</code>)!</li>
+<li>Regisztráld a <code>CurveDraw</code> példányt a <code>ButtonListener</code> <code>actionPerformed</code> metódusában!</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">BEMUTATANDÓ KÉPERNYŐKÉP (iMSc 2. rész)</p>
+<p>Készíts egy <strong>képernyőképet</strong> a <strong><code>ColorChanger</code> és <code>CurveDraw</code> kódjáról</strong>, valamint a rajzvászonról, amelyen különböző színű alakzatok és szabadkézi görbék láthatók!</p>
+<p>Fájlnév a projekt gyökerében: <code>f8.png</code>. A laborvezető a gépednél ellenőrzi!</p>
+</div>
+<hr />
+<h2 id="ellenorzolista">Lokális beadási ellenőrzőlista<a class="headerlink" href="#ellenorzolista" title="Permanent link">¶</a></h2>
+<p>Pipáld ki az elkészült feladatokat (az állapotot a böngésződ automatikusan elmenti)! Az első 4 feladat teljesítése kötelező a labor elfogadásához:</p>
+<div id="lab-progress-banner" style="font-weight: 600; margin-bottom: 1rem;"></div>
+
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f1.png</code> <code>caesarCode</code> függvény megvalósítása és tesztelése.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f2.png</code> <code>CaesarFrame</code> ablak (<code>400x110</code>, <code>"SwingLab"</code>, <code>EXIT_ON_CLOSE</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f3.png</code> Kétpaneles Swing elrendezés (<code>JComboBox</code>, <code>JTextField</code>-ek, <code>JButton</code>, <code>JLabel</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f4.png</code> <code>OkButtonActionListener</code> belső osztály, gombnyomásra működő Caesar-kódolás.</li>
+</ul>
+<hr/>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f5.png</code> <code>KeyAdapter</code> kipróbálása és javítása <code>DocumentListener</code> segítségével.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f6.png</code> Kétirányú kódolás/dekódolás <code>FocusListener</code> és különválasztott kódoló logika használatával.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f7.png</code> (iMSc) <code>LineDraw</code> és <code>CircleDraw</code> osztályok megvalósítása és bekötése a <code>ButtonListener</code>-be.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>f8.png</code> (iMSc) <code>ColorChanger</code> (<code>JColorChooser</code>) és <code>CurveDraw</code> (folyamatos szabadkézi rajzolás a <code>bottom</code> rétegre).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>Java Kód</code> A megírt, fordítható és futtatható Java forráskódok megnyitva az IDE-ben (Neptun-kóddal).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Vissza a tetejére
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; BME VIK Irányítástechnika és Informatika Tanszék (IIT)
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "V\u00e1g\u00f3lapra m\u00e1solva", "clipboard.copy": "M\u00e1sol\u00e1s v\u00e1g\u00f3lapra", "search.result.more.one": "1 tov\u00e1bbi tal\u00e1lat az oldalon", "search.result.more.other": "# tov\u00e1bbi tal\u00e1lat az oldalon", "search.result.none": "Nincs tal\u00e1lat", "search.result.one": "1 egyez\u0151 dokumentum", "search.result.other": "# egyez\u0151 dokumentum", "search.result.placeholder": "Keres\u00e9shez \u00edrj ide valamit", "search.result.term.missing": "\u00dcres", "select.version": "Verzi\u00f3v\u00e1lt\u00e1s"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../javascripts/checklist.js"></script>
+      
+    
+  </body>
+</html>

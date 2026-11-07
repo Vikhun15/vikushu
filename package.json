@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:bop3": "cd prog3_labor_poc && mkdocs build -d ../public/bop3",
+    "prebuild": "npm run build:bop3"
   },
   "workspaces": [
     "prog3_labor_poc",

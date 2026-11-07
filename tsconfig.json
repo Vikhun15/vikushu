@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@poc/*": ["./prog3_labor_poc/src/*"]
+      "@poc/*": ["./prog3_labor_poc/*"]
     }
   },
   "include": [
